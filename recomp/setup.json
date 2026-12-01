@@ -1,0 +1,9 @@
+{
+  "rom_name": "Rayman 2: The Great Escape (USA)",
+  "rom_sha1": ["50558356b059ad3fbaf5fe95380512b9dceaaf52"],
+  "rom_copy": "recomp/roms/rayman2.us.z64",
+  "steps": [
+    {"run": ["n64recomp", "us.toml"], "cwd": "recomp"},
+    {"run": ["python", "tools/gen_recomp.py", "recomp/RecompiledFuncs", "gen"]}
+  ]
+}
