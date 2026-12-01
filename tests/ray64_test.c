@@ -36,7 +36,7 @@ int main(int argc, char** argv) {
     AddVectoredExceptionHandler(1, on_crash);
 #endif
     uint8_t* rom = slurp(argc > 1 ? argv[1] : "recomp/roms/rayman2.us.z64", &rn);
-    uint8_t* st = slurp(argc > 2 ? argv[2] : "tests/learn10_a.bin", &sn);
+    uint8_t* st = slurp(argc > 2 ? argv[2] : "ray64-state.bin", &sn);
     int frames = argc > 3 ? atoi(argv[3]) : 120;
     ray64_register_debug_print_function(lg);
     if (!ray64_global_init(rom, rn, st, sn, NULL)) return 1;

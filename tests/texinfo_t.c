@@ -7,7 +7,7 @@ RAY64_API void ray64_trace_watch(uint32_t addr);
 RAY64_API void ray64_trace_bp(uint32_t fn);
 int main(void) {
     int watch = getenv("WATCH") != 0;
-    size_t rn, sn; unsigned char* rom = slurp("recomp/roms/rayman2.us.z64", &rn); unsigned char* st = slurp(getenv("STATE") ? getenv("STATE") : "tests/learn10_pow.bin", &sn);
+    size_t rn, sn; unsigned char* rom = slurp("recomp/roms/rayman2.us.z64", &rn); unsigned char* st = slurp(getenv("STATE") ? getenv("STATE") : "ray64-state.bin", &sn);
     static unsigned char atlas[1024 * 1024 * 4];
     ray64_global_init(rom, rn, st, sn, atlas); int id = ray64_rayman_create(0, 0, 0);
     if (getenv("BP")) ray64_trace_bp(strtoul(getenv("BP"), 0, 16));

@@ -4,7 +4,7 @@
 #include "libray64.h"
 static unsigned char* slurp(const char* p, size_t* n) { FILE* f = fopen(p, "rb"); fseek(f, 0, 2); *n = ftell(f); fseek(f, 0, 0); unsigned char* b = malloc(*n); fread(b, 1, *n, f); fclose(f); return b; }
 int main(void) {
-    size_t rn, sn; unsigned char* rom = slurp("recomp/roms/rayman2.us.z64", &rn); unsigned char* st = slurp(getenv("STATE") ? getenv("STATE") : "tests/learn10_pow.bin", &sn);
+    size_t rn, sn; unsigned char* rom = slurp("recomp/roms/rayman2.us.z64", &rn); unsigned char* st = slurp(getenv("STATE") ? getenv("STATE") : "ray64-state.bin", &sn);
     static unsigned char atlas[1024 * 1024 * 4];
     ray64_global_init(rom, rn, st, sn, atlas); int id = ray64_rayman_create(0, 0, 0);
     Ray64Inputs in = {0}; Ray64State s; static Ray64GeometryBuffers g; static float p[4096*9], n[4096*9], c[4096*9], uv[4096*6], ts[4096*6]; static int16_t ti[4096]; static float al[4096*3];

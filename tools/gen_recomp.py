@@ -13,6 +13,8 @@ OVERRIDES = [
     "func_800AD8D0",  # sound request (object in a0): only Rayman and his fists may play sounds
     "func_80091CC4",  # material variant selector (golden-fist gloves): regular look unless the host asks
     "n_alSeqpSetVol",  # music volume: scaled by ray64_set_music_volume (default 0: Rayman's sounds only)
+    "func_8008EF6C",  # Controller Pak request state: the boot waits on it in a loop (the state maker yields there)
+    "func_8008FAF8",  # waits for the controller thread's read each frame (the state maker yields there)
 ]
 SECTION_BASES = [0x80000400, 0x80025C50, 0x800F64A0]  # boot, main, support (array order in recomp_overlays.inl)
 

@@ -16,7 +16,7 @@ static void lg(const char* m) { printf("f%d %s\n", frame, m); }
 int main(int argc, char** argv) {
     size_t rn, sn;
     uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn);
-    uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "tests/learn10_a.bin", &sn);
+    uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "ray64-state.bin", &sn);
     ray64_register_debug_print_function(lg);
     if (!ray64_global_init(rom, rn, st, sn, NULL)) return 1;
     int id = ray64_rayman_create(0, 0, 0);

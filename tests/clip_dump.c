@@ -16,7 +16,7 @@ int main(int argc, char** argv) {
     if (argc < 5) { printf("usage: clip_dump out warm record stick_y\n"); return 1; }
     size_t rn, sn;
     uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn);
-    uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "tests/learn10_pow.bin", &sn);
+    uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "ray64-state.bin", &sn);
     static uint8_t atlas[RAY64_TEXTURE_WIDTH * RAY64_TEXTURE_HEIGHT * 4];
     ray64_register_debug_print_function(lg);
     if (!ray64_global_init(rom, rn, st, sn, atlas)) return 1;

@@ -15,7 +15,7 @@ static float rdf(uint8_t* r, uint32_t a) { uint32_t v = *(uint32_t*)(r + (a - 0x
 static uint32_t rdw(uint8_t* r, uint32_t a) { return *(uint32_t*)(r + (a - 0x80000000u)); }
 int main(void) {
     install_crash_handler(); setvbuf(stdout, NULL, _IONBF, 0);
-    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "tests/learn10_pow.bin", &sn);
+    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "ray64-state.bin", &sn);
     static uint8_t atlas[1024 * 1024 * 4];
     ray64_global_init(rom, rn, st, sn, atlas);
     static const Ray64Collision col = { ff, fc, rw, fw }; 

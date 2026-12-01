@@ -7,7 +7,7 @@ static uint32_t rw(uint32_t a) { return *(uint32_t*)(ray64_debug_rdram() + (a - 
 static float rf(uint32_t a) { return *(float*)(ray64_debug_rdram() + (a - 0x80000000u)); }
 static void lg(const char* m) { (void)m; }
 int main(void) {
-    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp("tests/learn10_a.bin", &sn);
+    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp("ray64-state.bin", &sn);
     ray64_register_debug_print_function(lg); ray64_global_init(rom, rn, st, sn, NULL);
     int id = ray64_rayman_create(0, 0, 0); Ray64Inputs in = {0}; Ray64State s;
     float dirs[4][2] = {{1,0},{0,1},{-1,0},{0,-1}};

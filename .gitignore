@@ -28,3 +28,4 @@ tests/*.wav
 tests/*.png
 *.prerebase
 .deps/
+ray64-state.bin

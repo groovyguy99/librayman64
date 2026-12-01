@@ -7,7 +7,7 @@ static uint8_t* slurp(const char* p, size_t* n) { FILE* f = fopen(p, "rb"); fsee
 RAY64_API uint8_t* ray64_debug_rdram(void);
 static void lg(const char* m) { if (getenv("V")) puts(m); }
 int main(int argc, char** argv) {
-    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "tests/learn10_a.bin", &sn);
+    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "ray64-state.bin", &sn);
     ray64_register_debug_print_function(lg); ray64_global_init(rom, rn, st, sn, NULL);
     int id = ray64_rayman_create(0, 0, 0); Ray64Inputs in = {0}; Ray64State s; int lasta = 0;
     const char* q = argc > 1 ? argv[1] : "nnfffannnAAAAAAAnnbnnnBBBBBBnnzzzz";

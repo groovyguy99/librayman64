@@ -14,7 +14,7 @@ static float fw(void* u, float x, float z) { return -10000; }
 RAY64_API void ray64_trace_bp(uint32_t fn);
 static void lg(const char* m) { if (getenv("V")) puts(m); }
 int main(void) {
-    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp("tests/learn10_a.bin", &sn);
+    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp("ray64-state.bin", &sn);
     ray64_register_debug_print_function(lg);
     ray64_global_init(rom, rn, st, sn, NULL);
     int id = ray64_rayman_create(0, 0, 0);

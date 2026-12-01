@@ -92,10 +92,16 @@ def main():
             if tools['n64recomp'] is None:
                 tools['n64recomp'] = get_n64recomp()
                 tools['rsprecomp'] = os.path.join(os.path.dirname(tools['n64recomp']), 'RSPRecomp.exe')
+        if cmd == ['build']:
+            # Some libraries make a file from the ROM with one of their own programs, so they build first.
+            run(['cmd', '/c', os.path.join(ROOT, 'build.bat')], ROOT)
+            continue
         if cmd[0] in tools:
             cmd[0] = tools[cmd[0]]
+        elif os.path.exists(os.path.join(ROOT, cmd[0])):
+            cmd[0] = os.path.join(ROOT, cmd[0])
         run(cmd, os.path.join(ROOT, step.get('cwd', '.')))
-    print('setup: done. Now run build.bat.')
+    print('setup: done.' if any(s['run'] == ['build'] for s in cfg['steps']) else 'setup: done. Now run build.bat.')
 
 
 if __name__ == '__main__':

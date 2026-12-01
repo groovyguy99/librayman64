@@ -18,7 +18,7 @@ __declspec(dllimport) extern int g_ray64_render_debug;
 int main(int argc, char** argv) {
     size_t rn, sn;
     uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn);
-    uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "tests/learn10_a.bin", &sn);
+    uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "ray64-state.bin", &sn);
     static uint8_t atlas[RAY64_TEXTURE_WIDTH * RAY64_TEXTURE_HEIGHT * 4];
     ray64_register_debug_print_function(lg); g_ray64_render_debug = getenv("RDBG") ? atoi(getenv("RDBG")) : 0;
     if (!ray64_global_init(rom, rn, st, sn, atlas)) return 1;

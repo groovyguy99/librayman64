@@ -14,8 +14,8 @@ Rayman runs on Rayman 2's own recompiled code (N64Recomp of the US ROM; recomp p
 The host supplies only collision, input and a camera direction, then draws the triangles it gets back.
 
 No game data ships here. The user's own ROM is loaded at runtime (`ray64_global_init`), together with an 8 MB state
-image the library boots from. `tests/learn10_pow.bin` is the Woods of Light learn level with the powers unlocked:
-3 fist upgrades, helicopter, 15/24 hp.
+image the library boots from. `tools/setup.py` makes that image, `ray64-state.bin`, from your ROM: the Woods of
+Light learn level with the powers unlocked (fist upgrades, helicopter, charged shot), 15/24 hp.
 
 ## API (include/libray64.h)
 | libsm64 | librayman64 |
@@ -54,14 +54,29 @@ The stick is camera-relative, set with `cam_look_x/z`.
   billboard) and turns it into triangles in host coordinates.
 
 ## Build
-- `build.bat` (clang-cl + Ninja, using the VS env from `..\EarthwormJimRe3D\tools`) builds `build/ray64.dll`,
-  `build/ray64.lib` and the probes.
+You need Windows, Python 3, git and Visual Studio 2022 or newer with "Desktop development with C++" and
+"C++ Clang tools for Windows".
+
+1. `python tools/setup.py "path/to/Rayman 2 - The Great Escape (USA).z64"` (once; any byte order).
+   It checks the ROM (USA), builds N64Recomp, generates `gen/`, runs `build.bat`, and then runs the state maker:
+   `build/ray_statemaker.exe` boots the game with nothing drawn, answers the Controller Pak notice, presses Start
+   at the title, and from the main menu takes Rayman to the Woods of Light learn level through the game's own level
+   change. It presses A through Murfy's talk, gives the powers, loads the level once more (Rayman takes his powers
+   as a level loads) and, once he has stood there for 300 frames, saves `ray64-state.bin`. This takes about a
+   minute and gives the same image every time.
+2. `build.bat` rebuilds `build/ray64.dll`, `build/ray64.lib` and the probes after a change.
+3. Check: `build/ray64_test.exe recomp/roms/rayman2.us.z64 ray64-state.bin 600` should print Rayman's position
+   and end with `done`.
+
+- Regenerating `gen/` after a change to the override list: `python tools/gen_recomp.py recomp/RecompiledFuncs gen`.
+  Functions in its `OVERRIDES` list are renamed `ray64_orig_<name>`, and the library supplies its own `<name>`.
+- `tools/statemaker/` is the state maker: a small threaded libultra layer with an in-memory Controller Pak
+  (`sm_runtime.c`) and the steps for this game (`ray_statemaker.c`). `SM_LOG=1` prints its progress.
 - `build_dbg.bat` builds RelWithDebInfo `ray64_test` / `tele_probe`; a crash prints a symbolized stack
   (`tests/crash_handler.h`).
-- `build_trace.bat` builds the tracing variant.
 
 Smoke tests (run with `build` on PATH):
-- `build/ray64_test.exe recomp/roms/rayman2.us.z64 tests/learn10_pow.bin 600`: walk + jump, prints positions.
+- `build/ray64_test.exe recomp/roms/rayman2.us.z64 ray64-state.bin 600`: walk + jump, prints positions.
 - `build/moves_probe.exe` (MOVES letter script) and `build/atk_probe.exe`: fist volumes and set_health.
 - `COL=1 TELE="0 0 0" build/tele_probe.exe`: teleport + walk under host collision. Rayman must keep 319 triangles.
 
@@ -102,6 +117,8 @@ The example host integration is in `src/jim/rayman_player.cpp`:
 This repository holds source only. No game data is included, so you need your own copy of the game:
 
 - The ROM is not included.
-- The generated C code is not included. Make it again from your ROM with N64Recomp and the configs in `recomp/`.
-- The 8 MB state image (`tests/learn10_pow.bin`) is not included. It is a snapshot of the game's memory, so you need to make your own from your copy of the game.
+- The generated C code is not included. `tools/setup.py` makes it from your ROM with N64Recomp and the configs in
+  `recomp/`.
+- The 8 MB state image is not included. It is a snapshot of the game's memory, so `tools/setup.py` makes
+  `ray64-state.bin` from your ROM.
 - Builds and the test dumps (textures, sounds, screenshots) are not included.

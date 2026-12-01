@@ -130,3 +130,10 @@ RAY64_API uint32_t ray64_audio_tick(uint32_t num_queued_samples, uint32_t num_de
 }
 RAY64_API void ray64_set_volume(float v) { g_volume = v < 0 ? 0 : v > 4 ? 4 : v; }   // above 1 amplifies (clipped)
 RAY64_API uint32_t ray64_audio_sample_rate(void) { return g_ray64_ai_freq; }
+
+// Two waits of the game's boot and frame loop. The library never runs them; the state maker gives way to the
+// other threads inside them (tools/statemaker/ray_statemaker.c).
+void ray64_orig_func_8008EF6C(uint8_t* rdram, recomp_context* ctx);
+RECOMP_FUNC void func_8008EF6C(uint8_t* rdram, recomp_context* ctx) { ray64_orig_func_8008EF6C(rdram, ctx); }
+void ray64_orig_func_8008FAF8(uint8_t* rdram, recomp_context* ctx);
+RECOMP_FUNC void func_8008FAF8(uint8_t* rdram, recomp_context* ctx) { ray64_orig_func_8008FAF8(rdram, ctx); }

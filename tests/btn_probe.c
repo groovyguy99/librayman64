@@ -11,7 +11,7 @@ static int walls_cb(void* u, float* p, float r, float* n) { return 0; }
 static float water_cb(void* u, float x, float z) { return -10000.f; }
 int main(void) {
     install_crash_handler();
-    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "tests/learn10_pow.bin", &sn);
+    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "ray64-state.bin", &sn);
     static uint8_t atlas[RAY64_TEXTURE_WIDTH * RAY64_TEXTURE_HEIGHT * 4];
     if (!ray64_global_init(rom, rn, st, sn, atlas)) return 1;
     if (!getenv("NOCOL")) { Ray64Collision c; memset(&c, 0, sizeof c); c.find_floor = floor_cb; c.find_ceiling = ceil_cb; c.resolve_walls = walls_cb; c.find_water = water_cb; ray64_set_collision(&c, 0); }

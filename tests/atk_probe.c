@@ -3,7 +3,7 @@
 #include <stdlib.h>
 static uint8_t* slurp(const char* p, size_t* n) { FILE* f = fopen(p, "rb"); fseek(f, 0, SEEK_END); *n = ftell(f); fseek(f, 0, SEEK_SET); uint8_t* b = malloc(*n); fread(b, 1, *n, f); fclose(f); return b; }
 int main(void) {
-    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp("tests/learn10_pow.bin", &sn);
+    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp("ray64-state.bin", &sn);
     ray64_global_init(rom, rn, st, sn, NULL); int id = ray64_rayman_create(0, 0, 0);
     Ray64Inputs in = {0}; Ray64State s; in.cam_look_z = -1; int fails = 0, seen = 0;
     for (int i = 0; i < 80; i++) {

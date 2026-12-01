@@ -16,7 +16,7 @@ static void list(int f) {
     printf(" [%d]\n", n);
 }
 int main(void) {
-    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "tests/learn10_pow.bin", &sn);
+    size_t rn, sn; uint8_t* rom = slurp("recomp/roms/rayman2.us.z64", &rn); uint8_t* st = slurp(getenv("STATE") ? getenv("STATE") : "ray64-state.bin", &sn);
     ray64_register_debug_print_function(lg); ray64_global_init(rom, rn, st, sn, NULL);
     int id = ray64_rayman_create(0, 0, 0); Ray64Inputs in = {0}; Ray64State s; in.cam_look_z = -1;
     for (int i = 0; i < 60; i++) { in.button_b = (i >= 20 && i < 23); ray64_rayman_tick(id, &in, &s, NULL); if (i % 4 == 0 || (i > 19 && i < 30)) list(i); }
