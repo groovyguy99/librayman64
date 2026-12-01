@@ -66,8 +66,9 @@ static void go_to_level(const char* name) {
 
 int main(int argc, char** argv) {
     if (argc < 3) { fprintf(stderr, "usage: ray_statemaker <ROM> <output state image> [max frames]\n"); return 1; }
-    int max_frames = argc > 3 ? atoi(argv[3]) : 8000;
+    int max_frames = argc > 3 ? atoi(argv[3]) : 12000;
     if (!sm_load(argv[1], "Rayman 2: The Great Escape (USA)", "NY2E")) return 1;
+    if (!sm_rom_sha1_is("50558356b059ad3fbaf5fe95380512b9dceaaf52")) return 1;
     sm_func_table = (const SmFuncEntry*)ray64_func_table; sm_func_count = ray64_func_count;
     sm_idle_park_entry = 0x80000854u;   // the game's main thread
     sm_pak_present = 1;                 // the game saves only to a Controller Pak

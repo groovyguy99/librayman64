@@ -1,0 +1,9 @@
+{
+  "name": "librayman64",
+  "library": "ray64",
+  "statemaker": "ray_statemaker",
+  "headers": [
+    "include/libray64.h"
+  ],
+  "readme": "librayman64 {version} for Windows x64\nRayman from Rayman 2: The Great Escape (N64) as a drop-in character library, the way libsm64 packages Mario.\n\nNo game data is in this download. You need your own Rayman 2: The Great Escape (USA) ROM (.z64, .n64 or .v64).\n\n1. Make the state image from your ROM (once, takes a minute or two):\n     ray_statemaker.exe \"Rayman 2 - The Great Escape (USA).z64\" ray64-state.bin\n   It checks that the ROM is the unmodified USA release, boots it, starts a game in the Woods of Light and\n   saves Rayman with all his powers.\n2. In your game, link ray64.lib (or load ray64.dll), include include/libray64.h, and pass the ROM and\n   ray64-state.bin to ray64_global_init. The API and an example host are described at\n   https://github.com/groovyguy99/librayman64\n\nNothing else is needed: no compiler, no Python, no Visual C++ redistributable.\n"
+}

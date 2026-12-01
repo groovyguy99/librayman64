@@ -29,3 +29,5 @@ tests/*.png
 *.prerebase
 .deps/
 ray64-state.bin
+dist/
+build_release/

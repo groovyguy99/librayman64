@@ -17,6 +17,17 @@ No game data ships here. The user's own ROM is loaded at runtime (`ray64_global_
 image the library boots from. `tools/setup.py` makes that image, `ray64-state.bin`, from your ROM: the Woods of
 Light learn level with the powers unlocked (fist upgrades, helicopter, charged shot), 15/24 hp.
 
+## Download (no build needed)
+
+The [Releases](https://github.com/groovyguy99/librayman64/releases) page has a ready-made Windows x64 build:
+`ray64.dll`, `ray64.lib`, `include/libray64.h` and `ray_statemaker.exe`. All you need with it is your own Rayman 2: The Great Escape (USA) ROM.
+
+1. Make the state image from your ROM once: `ray_statemaker.exe "Rayman 2 - The Great Escape (USA).z64" ray64-state.bin`. It checks that the ROM is the
+   unmodified US release (any byte order) and boots it to make the image.
+2. Link `ray64.lib` (or load `ray64.dll`) in your game, include `libray64.h` and pass the ROM and `ray64-state.bin` to `ray64_global_init`.
+
+No compiler, Python or Visual C++ redistributable is needed. To build it yourself instead, see Build below.
+
 ## API (include/libray64.h)
 | libsm64 | librayman64 |
 |---|---|

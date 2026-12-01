@@ -43,6 +43,7 @@ void sm_spin_at(uint32_t where);
 void sm_debug_threads(void);
 
 // Shared helpers (sm_main.c)
+int sm_rom_sha1_is(const char* hex);   // checks the loaded ROM's SHA-1 (lower-case hex); logs and returns 0 if it differs
 int sm_load(const char* rom_path, const char* name, const char* code4);   // reads + byte-swaps the ROM, allocates RDRAM
 void sm_ipl3(uint32_t entry, uint32_t mem_size);                         // what the boot code leaves in memory
 uint32_t sm_r32(uint32_t a); void sm_w32(uint32_t a, uint32_t v);

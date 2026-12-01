@@ -64,7 +64,7 @@ target_link_libraries(atk_probe ray64)
 
 # The state maker boots the game from your ROM and saves ray64-state.bin (see tools/statemaker).
 add_executable(ray_statemaker tools/statemaker/ray_statemaker.c tools/statemaker/sm_main.c
-               tools/statemaker/sm_runtime.c $<TARGET_OBJECTS:ray64_gen>)
+               tools/statemaker/sm_runtime.c tools/statemaker/sm_sha1.c $<TARGET_OBJECTS:ray64_gen>)
 target_include_directories(ray_statemaker PRIVATE third_party gen src tools/statemaker)
 target_compile_options(ray_statemaker PRIVATE -fno-strict-aliasing -Wno-everything)
 target_link_options(ray_statemaker PRIVATE /MAP)
